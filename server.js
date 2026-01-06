@@ -1,4 +1,4 @@
-// server.js - Historical Feed Backend
+// server.js - Anthodyne Backend
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
@@ -692,7 +692,7 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', cacheSize: articleCache.length, lastRefresh });
 });
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', message: 'Historical Feed API is running' });
+  res.json({ status: 'ok', message: 'Anthodyne API is running' });
 });
 
 /**
@@ -700,7 +700,7 @@ app.get('/', (req, res) => {
  * Start server
  * =========================
  */
-console.log(`[BOOT] Starting Historical Feed API... (node ${process.version})`);
+console.log(`[BOOT] Starting Anthodyne API... (node ${process.version})`);
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`[BOOT] Listening on 0.0.0.0:${PORT}`);
   if (String(process.env.PREFETCH_ON_START).toLowerCase() === 'true') {
