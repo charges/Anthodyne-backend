@@ -23,19 +23,110 @@ const app = express();
  *  - deepcatQueries (fallback: search)
  */
 const TOPIC_DEFS = {
-  // Example topic (replace with your real topics)
-  "example-topic": {
+  "umberto-eco": {
     categorySeed: [
-      "Category:History",
-      "Category:Humanities"
+      "Category:Umberto Eco",
+      "Category:Italian essayists",
+      "Category:Italian novelists",
+      "Category:Semioticians"
     ],
     deepcatQueries: [
-      'deepcat:"History"',
-      'deepcat:"Humanities"'
+      'deepcat:"Umberto Eco"',
+      'deepcat:"Italian novelists"',
+      'deepcat:"Semioticians"'
     ]
   },
-};
 
+  "encyclopedic-fiction": {
+    categorySeed: [
+      "Category:Encyclopedic novels",
+      "Category:Postmodern novels",
+      "Category:Experimental novels"
+    ],
+    deepcatQueries: [
+      'deepcat:"Encyclopedic novel"',
+      'deepcat:"Postmodern literature"',
+      'deepcat:"Experimental fiction"'
+    ]
+  },
+
+  "labyrinths": {
+    categorySeed: [
+      "Category:Labyrinths",
+      "Category:Maze theory",
+      "Category:Symbolism"
+    ],
+    deepcatQueries: [
+      'deepcat:"Labyrinths"',
+      'deepcat:"Maze"',
+      'deepcat:"Symbolism in literature"'
+    ]
+  },
+
+  "contemporary-literature": {
+    categorySeed: [
+      "Category:Contemporary literature",
+      "Category:21st-century novels",
+      "Category:21st-century literature"
+    ],
+    deepcatQueries: [
+      'deepcat:"Contemporary literature"',
+      'deepcat:"21st-century literature"'
+    ]
+  },
+
+  "irish-literature": {
+    categorySeed: [
+      "Category:Irish literature",
+      "Category:Irish novelists",
+      "Category:Irish poets"
+    ],
+    deepcatQueries: [
+      'deepcat:"Irish literature"',
+      'deepcat:"Irish novelists"',
+      'deepcat:"Irish poets"'
+    ]
+  },
+
+  "experimental-music": {
+    categorySeed: [
+      "Category:Experimental music",
+      "Category:Avant-garde music",
+      "Category:Electronic music"
+    ],
+    deepcatQueries: [
+      'deepcat:"Experimental music"',
+      'deepcat:"Avant-garde music"',
+      'deepcat:"Electronic music"'
+    ]
+  },
+
+  "cult-film": {
+    categorySeed: [
+      "Category:Cult films",
+      "Category:Independent films",
+      "Category:Film movements"
+    ],
+    deepcatQueries: [
+      'deepcat:"Cult film"',
+      'deepcat:"Independent film"',
+      'deepcat:"Film movements"'
+    ]
+  },
+
+  "avant-garde": {
+    categorySeed: [
+      "Category:Avant-garde",
+      "Category:Avant-garde art",
+      "Category:Modernism"
+    ],
+    deepcatQueries: [
+      'deepcat:"Avant-garde"',
+      'deepcat:"Avant-garde art"',
+      'deepcat:"Modernism"'
+    ]
+  }
+};
 // Back-compat maps used by existing functions below
 const WIKI_CATEGORY_TOPICS = Object.fromEntries(
   Object.entries(TOPIC_DEFS).map(([k, v]) => [k, v.categorySeed || []])
