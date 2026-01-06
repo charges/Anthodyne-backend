@@ -655,11 +655,12 @@ async function fetchAllArticles(topicKey) {
 
   const [wikiArticles, stanfordArticles, smithsonianArticles] = await Promise.all([
     wikiPromise,
-    fetchStanfordArticles(3),
-    fetchSmithsonianArticles(2)
+   // fetchStanfordArticles(3),
+   // fetchSmithsonianArticles(2)
   ]);
 
-  return [...wikiArticles, ...stanfordArticles, ...smithsonianArticles];
+  //return [...wikiArticles, ...stanfordArticles, ...smithsonianArticles];
+  return [...wikiArticles];
 }
 
 /**
