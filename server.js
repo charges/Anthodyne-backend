@@ -12,114 +12,38 @@ const app = express();
  * Wikipedia topic presets
  * =========================
  */
-const WIKI_TOPICS = {
-  "american-literature": [
-    'deepcat:"American literature"',
-    'deepcat:"American novelists"',
-    'deepcat:"American poets"',
-    'deepcat:"American short story writers"'
-  ],
-
-  "italian-renaissance": [
-    'deepcat:"Italian Renaissance"',
-    'deepcat:"Renaissance in Italy"',
-    'deepcat:"Italian Renaissance painters"',
-    'deepcat:"Italian Renaissance architecture"'
-  ],
-
-  // NEW TOPICS
-  "italian-history": [
-    'deepcat:"History of Italy"',
-    'deepcat:"Italian unification"',
-    'deepcat:"Kingdom of Italy"',
-    'deepcat:"Italian Republic"'
-  ],
-
-  "us-history": [
-    'deepcat:"History of the United States"',
-    'deepcat:"American Revolution"',
-    'deepcat:"American Civil War"',
-    'deepcat:"United States history by period"'
-  ],
-
-  "modern-german-literature": [
-    'deepcat:"German literature"',
-    'deepcat:"20th-century German literature"',
-    'deepcat:"21st-century German literature"',
-    'deepcat:"German novelists"'
-  ],
-
-  "modern-austrian-literature": [
-    'deepcat:"Austrian literature"',
-    'deepcat:"20th-century Austrian literature"',
-    'deepcat:"21st-century Austrian literature"'
-  ],
-
-  "modern-swiss-literature": [
-    'deepcat:"Swiss literature"',
-    'deepcat:"Swiss novelists"',
-    'deepcat:"Swiss writers"',
-    'deepcat:"20th-century Swiss literature"'
-  ],
-
-  "italian-literature": [
-    'deepcat:"Italian literature"',
-    'deepcat:"Italian novelists"',
-    'deepcat:"Italian poets"',
-    'deepcat:"20th-century Italian literature"'
-  ],
+/**
+ * =========================
+ * Wikipedia topic presets
+ * =========================
+ *
+ * Edit TOPIC_DEFS only.
+ * The backend will use:
+ *  - categorySeed (preferred: category crawl)
+ *  - deepcatQueries (fallback: search)
+ */
+const TOPIC_DEFS = {
+  // Example topic (replace with your real topics)
+  "example-topic": {
+    categorySeed: [
+      "Category:History",
+      "Category:Humanities"
+    ],
+    deepcatQueries: [
+      'deepcat:"History"',
+      'deepcat:"Humanities"'
+    ]
+  },
 };
 
-const WIKI_CATEGORY_TOPICS = {
-  "american-literature": [
-    "Category:American literature",
-    "Category:American novelists",
-    "Category:American poets",
-    "Category:American short story writers"
-  ],
-  "italian-renaissance": [
-    "Category:Italian Renaissance",
-    "Category:Italian Renaissance painters",
-    "Category:Italian Renaissance architecture"
-  ],
+// Back-compat maps used by existing functions below
+const WIKI_CATEGORY_TOPICS = Object.fromEntries(
+  Object.entries(TOPIC_DEFS).map(([k, v]) => [k, v.categorySeed || []])
+);
 
-  // NEW TOPICS
-  "italian-history": [
-    "Category:History of Italy",
-    "Category:Italian unification",
-    "Category:Italian states"
-  ],
-
-  "us-history": [
-    "Category:History of the United States",
-    "Category:United States history by period",
-    "Category:Political history of the United States"
-  ],
-
-  "modern-german-literature": [
-    "Category:German literature",
-    "Category:20th-century German literature",
-    "Category:21st-century German literature"
-  ],
-
-  "modern-austrian-literature": [
-    "Category:Austrian literature",
-    "Category:20th-century Austrian literature",
-    "Category:21st-century Austrian literature"
-  ],
-
-  "modern-swiss-literature": [
-    "Category:Swiss literature",
-    "Category:Swiss writers",
-    "Category:Swiss novelists"
-  ],
-
-  "italian-literature": [
-    "Category:Italian literature",
-    "Category:Italian novelists",
-    "Category:Italian poets"
-  ]
-};
+const WIKI_TOPICS = Object.fromEntries(
+  Object.entries(TOPIC_DEFS).map(([k, v]) => [k, v.deepcatQueries || []])
+);
 
 /**
  * =========================
